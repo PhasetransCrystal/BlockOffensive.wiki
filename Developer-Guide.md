@@ -8,7 +8,7 @@
 
 | 工具 | 要求 |
 | --- | --- |
-| JDK | Java 21 |
+| JDK | Java 17 |
 | Git | 可访问 GitHub |
 | Gradle | 使用仓库自带 `gradlew.bat`，无需全局安装 |
 | IDE | IntelliJ IDEA 或 Eclipse |
@@ -22,7 +22,7 @@
 1. 选择 `File -> Open`。
 2. 打开仓库根目录。
 3. 等待 Gradle 同步完成。
-4. 确认 Project SDK 为 Java 21。
+4. 确认 Project SDK 为 Java 17。
 
 Eclipse 用户可参考仓库中的 `.eclipse/configurations` 启动配置。
 
@@ -231,7 +231,7 @@ com.phasetranscrystal:blockoffensive:<BlockOffensive version>
 
 ## 13. 开发注意事项
 
-- 保持 Java 21 toolchain。
+- 保持 Java 17 toolchain。
 - 不要绕开 FPSMatch 已有地图、队伍、商店、经济、统计和网络工具。
 - 修改 FPSMatch 子项目时要同时验证 BlockOffensive。
 - 修改网络包时要注意客户端/服务端两端协议一致。

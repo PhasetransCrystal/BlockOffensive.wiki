@@ -4,13 +4,15 @@
 
 ## 命令 API
 
-### `/cs2 <action>`
+### 比赛操作指令
 
 注册位置：`command/CSCommand.java`
 
 用途：
 
-- 玩家执行 `/cs2 <action>`。
+- `/cs2 <action>` 保留为兼容入口。
+- `/pause` 保留为独立暂停入口。
+- 其他普通玩家比赛操作挂载到 `/fpsm`：`/fpsm p`、`/fpsm unpause|up`、`/fpsm agree|a`、`/fpsm disagree|da`、`/fpsm drop|d`。
 - 命令检查执行者是否为 `ServerPlayer`。
 - 通过 `FPSMCore.getInstance().getMapByPlayer(player)` 获取玩家当前地图。
 - 仅当地图是 `CSGameMap` 时，将 action 传入 `csGameMap.handleChatCommand(action, player)`。
@@ -24,7 +26,7 @@
 
 ### 爆破模式 action
 
-`CSGameMap.registerCommands()` 注册以下 action：
+`CSGameMap.registerCommands()` 注册以下 action。它们仍可通过 `/cs2 <action>` 与地图聊天点号命令调用；除完整名 `pause` 外，玩家入口也已挂载到 `/fpsm`。
 
 | action | 别名 | 权限 | 说明 |
 | --- | --- | --- | --- |
@@ -37,6 +39,8 @@
 | `debug_2` | - | 权限 2 | 强制换边。 |
 | `debug_3` | - | 权限 2 | 显示玩家当前队伍。 |
 | `debug_4` | - | 权限 2 | 显示胜利回合与加时计数。 |
+
+`/cs2` 与 `/pause` 按项目约定不显示在 `/fpsm help`。其余 `/fpsm` 分支由实际 Brigadier 指令树生成帮助，并根据执行者权限过滤。
 
 ### 地图聊天点号命令
 
@@ -65,6 +69,25 @@
 ```text
 /fpsm mvp @p minecraft:music_disc.pigstep
 ```
+
+### 入场与换边演出管理
+
+管理分支固定为 `/fpsm blockoffensive halftime`，要求权限等级 2：
+
+```text
+/fpsm blockoffensive halftime reload
+/fpsm blockoffensive halftime select <map> <side> <from> <to>
+/fpsm blockoffensive halftime facing <map> <side> <yaw> [pitch]
+/fpsm blockoffensive halftime duration <map> <side> <ticks>
+/fpsm blockoffensive halftime enable <map> <phase> <enabled>
+/fpsm blockoffensive halftime preview <map> <side>
+/fpsm blockoffensive halftime debug_halftime_switch <map> [ct_score] [t_score]
+/fpsm blockoffensive halftime clear <map> <side>
+```
+
+`side` 使用 `ct` 或 `t`；时长范围为 60–140 tick。`select`、`facing`、`duration`、`enable` 和 `clear` 会更新世界 `serverconfig/blockoffensive-halftime-intro.json`，`reload` 从该文件重新加载。
+
+完整运行流程见[演出、死亡镜头与观战](Cinematics-and-Camera)。
 
 ## Web API
 

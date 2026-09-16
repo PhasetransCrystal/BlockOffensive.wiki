@@ -9,8 +9,8 @@
 当前源码基线面向：
 
 - Minecraft 1.20.1
-- Forge 47.4.6
-- Java 21
+- Forge 47.4.10
+- Java 17
 
 如果日志中出现 loader、minecraft、forge 版本范围不匹配，请先确认版本。
 
@@ -138,7 +138,7 @@ http://localhost:8080/api/data
 
 ### Java 版本错误
 
-项目要求 Java 21。检查：
+项目要求 Java 17。检查：
 
 ```powershell
 java -version

@@ -7,7 +7,7 @@ BlockOffensive 使用 FPSMatch 的 `NetworkPacketRegister` 注册自定义网络
 | 项 | 值 |
 | --- | --- |
 | Channel | `blockoffensive:main` |
-| Protocol Version | `1.3.0` |
+| Protocol Version | `1.6.0` |
 | 注册位置 | `BlockOffensive.commonSetup` |
 
 注册顺序以 `BlockOffensive.commonSetup` 为准。新增网络包时必须在该方法中注册。
@@ -18,6 +18,7 @@ BlockOffensive 使用 FPSMatch 的 `NetworkPacketRegister` 注册自定义网络
 net/
 ├─ bomb/
 ├─ dm/
+├─ intro/
 ├─ mvp/
 ├─ shop/
 ├─ spec/
@@ -28,6 +29,7 @@ net/
 | --- | --- |
 | `bomb` | C4、拆弹动作、拆弹进度。 |
 | `dm` | 死斗模式客户端输入同步。 |
+| `intro` | 入场/换边演出序列与客户端完成回执。 |
 | `mvp` | MVP HUD 与消息。 |
 | `shop` | 商店状态同步。 |
 | `spec` | 旁观、击杀回放、C4 引信、武器数据。 |
@@ -313,6 +315,44 @@ net/
 | `victimPos` | Vec3 | 受害者位置。 |
 
 用途：启动客户端 KillCam/击杀回放。
+
+### `IntroSequenceS2CPacket`
+
+路径：`intro/net/IntroSequenceS2CPacket.java`
+
+方向：Server -> Client
+
+主要字段：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `sequenceId` | UUID | 演出实例 ID，用于拒绝过期停止或完成消息。 |
+| `startGameTime` | long | 服务端开始 game time，客户端用它计算迟到追帧。 |
+| `gameType` / `mapName` | String | 演出所属地图。 |
+| `phase` | `IntroPhase` | `START`、`SWITCH`、`PREVIEW`、`PREVIEW5`、`PREARM` 或 `STOP`。 |
+| `side` | `IntroTeamSide` | CT 或 T。 |
+| `durationTicks` | int | 演出总时长。 |
+| `preRollTicks` | int | 正式运动前的预备时长。 |
+| `cinematicReadyAtTick` | int | 镜头可开始呈现的时间点。 |
+| `cameraStart` / `cameraEnd` | Vec3 | 镜头起止位置。 |
+| `cameraStartYaw/Pitch` / `cameraEndYaw/Pitch` | float | 镜头起止朝向。 |
+| `players` | List | 最多 10 条演员移动路径和最终出生位置。 |
+| `heldItems` | List<ItemStack> | 与演员对应的展示物品。 |
+
+客户端只接受当前有效序列，使用 FPSMatch `CameraDirector` 播放，并按 `startGameTime` 追到服务端进度。该同步依赖原版 game time，不是独立的高精度时钟协议。
+
+### `IntroClientDoneC2SPacket`
+
+路径：`intro/net/IntroClientDoneC2SPacket.java`
+
+方向：Client -> Server
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `sequenceId` | UUID | 客户端完成的演出 ID。 |
+| `reason` | String | 最长 128 字符的完成原因。 |
+
+服务端通过 `IntroRuntimeController` 校验发送者与当前序列，只处理匹配的完成回执。
 
 ## 新增网络包清单
 

@@ -17,14 +17,15 @@
 - [架构说明](Architecture)：主入口、地图系统、客户端、兼容层、资源与持久化结构。
 - [API 与接口文档](API-Reference)：命令、配置、Web API、Forge 事件、地图类型、扩展入口。
 - [网络包文档](Network-Packets)：BlockOffensive 自定义网络通道和 C2S/S2C 数据包。
+- [演出、死亡镜头与观战](Cinematics-and-Camera)：入场/换边演出、统一镜头接入、死亡到观战交接与管理指令。
 
 ## 当前版本基线
 
 | 项目 | 当前源码基线 |
 | --- | --- |
 | Minecraft | 1.20.1 |
-| Forge | 47.4.6 |
-| Java | 21 |
+| Forge | 47.4.10 |
+| Java | 17 |
 | BlockOffensive | 1.3.0 snapshot |
 | FPSMatch | 1.3.0+ |
 | Modern UI | 3.12.0.1 |

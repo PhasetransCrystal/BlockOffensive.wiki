@@ -25,7 +25,7 @@ Minecraft Forge
 
 - 定义 `MODID=blockoffensive`。
 - 创建网络通道 `blockoffensive:main`。
-- 协议版本为 `1.3.0`。
+- 协议版本为 `1.6.0`。
 - 注册物品、创造模式标签、实体类型、音效。
 - 注册 CLIENT 和 COMMON 配置。
 - 监听 Forge 命令注册事件并注册 `/cs2`。
@@ -178,7 +178,7 @@ blockoffensive:main
 协议版本：
 
 ```text
-1.3.0
+1.6.0
 ```
 
 网络包按领域分组：

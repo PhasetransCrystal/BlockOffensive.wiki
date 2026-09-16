@@ -9,7 +9,7 @@
 | 组件 | 推荐版本 |
 | --- | --- |
 | Minecraft | 1.20.1 |
-| Forge | 47.4.6 |
+| Forge | 47.4.10 |
 | BlockOffensive | 1.3.0 |
 | FPSMatch | 1.3.0+ |
 | Modern UI | 3.12.0.1 |
