@@ -6,8 +6,8 @@ BlockOffensive 使用 Forge Config，分为客户端配置和通用配置。
 
 | 类型 | 作用 |
 | --- | --- |
-| CLIENT | 控制客户端 HUD、击杀消息等本地显示行为。 |
-| COMMON | 控制脚步声音量、C4 引信、游戏规则和 Web Server。 |
+| CLIENT | 控制客户端 HUD、击杀消息和观战界面等本地显示行为。 |
+| COMMON | 控制脚步声、C4、Ping、比赛投票、游戏规则和 Web Server。 |
 
 如果安装 Cloth Config 或相关配置界面集成，部分配置可以在客户端图形界面中修改。
 
@@ -30,6 +30,13 @@ BlockOffensive 使用 Forge Config，分为客户端配置和通用配置。
 | --- | --- | --- | --- |
 | `killIconEnabled` | `true` | boolean | 是否显示击杀图标 HUD。 |
 
+### spectator
+
+| 键 | 默认值 | 范围 | 说明 |
+| --- | --- | --- | --- |
+| `spectatorBombHudEnabled` | `true` | boolean | 观战时是否显示 C4 引信倒计时 HUD。 |
+| `spectatorRosterEnabled` | `true` | boolean | 观战时是否显示观战者名单侧栏。 |
+
 ## 通用配置
 
 源码位置：`BOConfig.Common`
@@ -49,6 +56,13 @@ BlockOffensive 使用 Forge Config，分为客户端配置和通用配置。
 | --- | --- | --- | --- |
 | `Fuse Time` | `800` | `1` 到 `3200` | C4 引信 tick 数，20 tick 约等于 1 秒。默认约 40 秒。 |
 
+### ping
+
+| 键 | 默认值 | 范围 | 说明 |
+| --- | --- | --- | --- |
+| `pingTtlSeconds` | `6` | `3` 到 `30` | 队友 Ping 标记的存活时间，超时后自动消失。 |
+| `pingMaxDistance` | `256.0` | `16.0` 到 `1024.0` | Ping 标记的最大渲染距离，单位为方块。 |
+
 ## 游戏规则配置
 
 这些配置会在 CS 地图开始时应用到比赛所在世界。
@@ -62,6 +76,24 @@ BlockOffensive 使用 Forge Config，分为客户端配置和通用配置。
 | `mobSpawning` | `false` | 是否允许自然刷怪。 |
 | `naturalRegeneration` | `false` | 是否允许自然生命恢复。 |
 | `hardDifficulty` | `true` | 是否将难度设置为困难。 |
+
+## 加时配置
+
+| 键 | 默认值 | 范围或可选值 | 说明 |
+| --- | --- | --- | --- |
+| `overtimeMode` | `VOTE` | `VOTE`、`AUTO`、`DISABLED` | 12:12 时投票决定、直接进入加时或直接判平。 |
+| `overtimeStartMoney` | `10000` | `0` 到 `100000` | 每段加时开局的起始经济。 |
+| `overtimeVoteThreshold` | `0.6` | `0.0` 到 `1.0` | `VOTE` 模式下加时投票的通过比例。 |
+| `overtimeVoteSeconds` | `20` | `5` 到 `120` | 加时投票持续秒数。 |
+| `overtimeMaxSegments` | `0` | `0` 到 `10` | 最大加时段数；`0` 表示无限，达到上限则判平。 |
+
+## 投票配置
+
+| 键 | 默认值 | 范围或可选值 | 说明 |
+| --- | --- | --- | --- |
+| `voteTimeoutPolicy` | `FAIL` | `FAIL`、`PASS_IF_MAJORITY` | 超时后直接失败，或按已投票玩家的多数结果结算。 |
+| `voteAbstentionPolicy` | `COUNT_AS_NO` | `COUNT_AS_NO`、`IGNORE` | 弃权计为反对，或从票数分母中忽略。 |
+| `unpauseVoteThreshold` | `1.0` | `0.5` 到 `1.0` | 取消暂停投票的通过比例，默认要求全票。 |
 
 ## Web Server 配置
 
@@ -77,6 +109,23 @@ Web Server 行为：
 - 当前客户端需要处于地图中、在比赛内，并且是旁观者，才会启动。
 - 离开对应状态后会停止。
 - 默认接口为 `GET /api/data`。
+
+## CS 模式共享地图设置项
+
+`CSMap` 为 `cs` 和 `csdm` 都注册以下设置项：
+
+| 分类 | 设置项 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `team` | `allowFriendlyFire` | `false` | 是否允许队友伤害。 |
+| `player` | `allowSpecAttach` | `true` | 是否允许旁观者附身队友。 |
+| `player` | `magazineMode` | `false` | 是否启用弹匣模式。 |
+| `eco` | `knifeKillEconomy` | `1500` | 刀击杀奖励。 |
+| `eco` | `smgKillEconomy` | `600` | 冲锋枪击杀奖励。 |
+| `eco` | `sniperKillEconomy` | `100` | 狙击枪击杀奖励。 |
+| `eco` | `shotgunKillEconomy` | `900` | 霰弹枪击杀奖励。 |
+| `eco` | `defaultKillEconomy` | `300` | 其他武器的默认击杀奖励。 |
+| `team` | `ctLimit` | `5` | CT 人数上限。 |
+| `team` | `tLimit` | `5` | T 人数上限。 |
 
 ## 爆破模式地图设置项
 
@@ -111,8 +160,8 @@ Web Server 行为：
 | 设置项 | 默认值 | 说明 |
 | --- | --- | --- |
 | `isTDM` | `false` | 是否启用团队死斗。 |
-| `matchTimeLimit` | `18000` | 比赛时间 tick。 |
-| `spawnProtectionTime` | `10` | 重生保护时间 tick。 |
+| `matchTimeLimit` | `12000` | 比赛时间 tick，默认 10 分钟。 |
+| `spawnProtectionTime` | `6` | 重生保护时间 tick。 |
 
 ## 调整建议
 

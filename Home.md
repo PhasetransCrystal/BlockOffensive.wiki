@@ -8,7 +8,7 @@
 
 - [快速开始](Getting-Started)：安装依赖、进入游戏、基础检查。
 - [用户指南](User-Guide)：玩法概览、爆破模式、死斗模式、队伍、商店、C4、旁观与常用操作。
-- [配置说明](Configuration)：客户端配置、通用配置、C4 引信、游戏规则、Web API 开关。
+- [配置说明](Configuration)：客户端与观战显示、Ping、C4、加时、投票、游戏规则和 Web API。
 - [故障排查](FAQ-Troubleshooting)：常见启动、依赖、商店、C4、Web API 与构建问题。
 
 ### 面向开发者
@@ -25,7 +25,8 @@
 | --- | --- |
 | Minecraft | 1.20.1 |
 | Forge | 47.4.10 |
-| Java | 17 |
+| Java | 运行与源码目标为 17；完整源码构建另需 Java 21 toolchain |
+| Gradle Wrapper | 8.14.5 |
 | BlockOffensive | 1.3.0 snapshot |
 | FPSMatch | 1.3.0+ |
 | Modern UI | 3.12.0.1 |
@@ -40,6 +41,7 @@
 | 经济系统 | 起始经济、回合奖励、击杀奖励、商店区域与购买阶段 |
 | 目标玩法 | C4 放置、爆炸、拆弹工具、目标点胜负判定 |
 | 战斗反馈 | 击杀消息、爆头反馈、死亡信息、MVP、HUD、TAB |
+| 比赛协作 | 队友 Ping、加时策略、暂停与投票同步 |
 | 兼容集成 | FPSMatch、TaCZ、Modern UI、KubeJS、Physics Mod、CounterStrikeGrenade 等 |
 | 外部数据 | 可选客户端 Web Server，向直播覆盖层/外部工具输出当前比赛状态 |
 

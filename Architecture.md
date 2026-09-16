@@ -19,7 +19,7 @@ Minecraft Forge
 
 ## 主入口
 
-主类：`com.phasetranscrystal.blockoffensive.BlockOffensive`
+主类：`com.ptcrys.blockoffensive.BlockOffensive`
 
 关键职责：
 
@@ -29,7 +29,7 @@ Minecraft Forge
 - 注册物品、创造模式标签、实体类型、音效。
 - 注册 CLIENT 和 COMMON 配置。
 - 监听 Forge 命令注册事件并注册 `/cs2`。
-- 在 common setup 中注册全部自定义网络包。
+- 在 common setup 中调用 `BOPacketRegistration` 注册全部自定义网络包。
 - 初始化枪械拾取/丢弃声音、投掷物类型、Physics Mod 和 CounterStrikeGrenade 兼容逻辑。
 - 在 IMC 阶段注册 Modern UI / Cloth Config 配置界面。
 
@@ -187,10 +187,13 @@ blockoffensive:main
 | --- | --- |
 | `net/bomb` | C4 拆弹动作、拆弹进度、C4 行为同步。 |
 | `net/dm` | 死斗移动输入同步。 |
-| `net/mvp` | MVP 消息和 HUD 关闭。 |
-| `net/shop` | 商店可用状态和购买时间。 |
-| `net/spec` | 旁观、击杀回放、武器数据、C4 引信。 |
-| `net` 根目录 | 比赛设置、TAB 移除、死亡消息、Physics Mod 兼容。 |
+| `net/intro` | 入场与换边演出序列、客户端完成回执。 |
+| `net/mvp` | MVP 消息、HUD 和音乐上传/分块。 |
+| `net/ping` | 队友 Ping 请求和标记同步。 |
+| `net/shop` | 商店状态、附近掉落查询和拾取。 |
+| `net/spec` | 旁观、击杀回放、观战名单、武器数据、C4 引信。 |
+| `net/vote` | 投票状态同步和玩家投票。 |
+| `net` 根目录 | 比赛设置、比分板、TAB 移除、死亡消息、Physics Mod 兼容。 |
 
 详情见 [网络包文档](Network-Packets)。
 

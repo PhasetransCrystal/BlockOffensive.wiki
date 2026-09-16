@@ -8,7 +8,7 @@
 
 | 工具 | 要求 |
 | --- | --- |
-| JDK | Java 17 |
+| JDK | Java 17 和 Java 21，均需能被 Gradle toolchain 发现 |
 | Git | 可访问 GitHub |
 | Gradle | 使用仓库自带 `gradlew.bat`，无需全局安装 |
 | IDE | IntelliJ IDEA 或 Eclipse |
@@ -22,7 +22,14 @@
 1. 选择 `File -> Open`。
 2. 打开仓库根目录。
 3. 等待 Gradle 同步完成。
-4. 确认 Project SDK 为 Java 17。
+4. 确认 Project SDK 和源码语言级别为 Java 17。
+5. 在 Gradle JVM/toolchain 列表中确认 Java 21 可用。
+
+源码以 Java 17 编译。`createMinecraftArtifacts` 使用 Java 21 运行 ModDev 工具，因此 `build`、首次开发运行或需要生成 Minecraft artifacts 的任务可能同时解析两个 toolchain。可用下列命令检查 Gradle 识别到的 JDK：
+
+```powershell
+.\gradlew.bat javaToolchains --console=plain
+```
 
 Eclipse 用户可参考仓库中的 `.eclipse/configurations` 启动配置。
 
@@ -128,7 +135,7 @@ BlockOffensive/
 ├─ gradle.properties
 ├─ settings.gradle
 ├─ FPSMatch/
-├─ src/main/java/com/phasetranscrystal/blockoffensive/
+├─ src/main/java/com/ptcrys/blockoffensive/
 │  ├─ client/
 │  ├─ command/
 │  ├─ compat/
@@ -194,7 +201,7 @@ BlockOffensive/
 
 1. 在 `net/` 下按领域放置：`bomb`、`dm`、`mvp`、`shop`、`spec` 或根包。
 2. 提供 `encode`、`decode`、`handle`。
-3. 在 `BlockOffensive.commonSetup` 中注册。
+3. 在 `BOPacketRegistration.register(...)` 中注册，并保持已有 discriminator 顺序。
 4. 确认方向、线程切换和发送方校验。
 5. 在 [网络包文档](Network-Packets) 中补充字段与用途。
 
@@ -231,7 +238,7 @@ com.phasetranscrystal:blockoffensive:<BlockOffensive version>
 
 ## 13. 开发注意事项
 
-- 保持 Java 17 toolchain。
+- 保持 Java 17 源码 toolchain，并保留 `createMinecraftArtifacts` 的 Java 21 工具运行时。
 - 不要绕开 FPSMatch 已有地图、队伍、商店、经济、统计和网络工具。
 - 修改 FPSMatch 子项目时要同时验证 BlockOffensive。
 - 修改网络包时要注意客户端/服务端两端协议一致。

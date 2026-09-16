@@ -8,9 +8,9 @@ BlockOffensive 使用 FPSMatch 的 `NetworkPacketRegister` 注册自定义网络
 | --- | --- |
 | Channel | `blockoffensive:main` |
 | Protocol Version | `1.6.0` |
-| 注册位置 | `BlockOffensive.commonSetup` |
+| 注册位置 | `BOPacketRegistration.register(...)`，由 `BlockOffensive.commonSetup` 调用 |
 
-注册顺序以 `BlockOffensive.commonSetup` 为准。新增网络包时必须在该方法中注册。
+`BOPacketRegistration` 是 discriminator 顺序的唯一来源。旧包保持原有顺序，新包追加到表尾，避免破坏同协议版本内的编号兼容。
 
 ## 包分组
 
@@ -20,8 +20,10 @@ net/
 ├─ dm/
 ├─ intro/
 ├─ mvp/
+├─ ping/
 ├─ shop/
 ├─ spec/
+├─ vote/
 └─ *.java
 ```
 
@@ -31,9 +33,51 @@ net/
 | `dm` | 死斗模式客户端输入同步。 |
 | `intro` | 入场/换边演出序列与客户端完成回执。 |
 | `mvp` | MVP HUD 与消息。 |
-| `shop` | 商店状态同步。 |
-| `spec` | 旁观、击杀回放、C4 引信、武器数据。 |
-| 根目录 | 比赛设置、TAB、死亡消息、Physics Mod 兼容。 |
+| `ping` | 队友 Ping 请求与标记同步。 |
+| `shop` | 商店状态、附近掉落查询和拾取。 |
+| `spec` | 旁观、击杀回放、观战者名单、C4 引信、武器数据。 |
+| `vote` | 投票状态和玩家投票。 |
+| 根目录 | 比赛设置、比分板、TAB、死亡消息、Physics Mod 兼容。 |
+
+## 当前注册表
+
+以下 33 个 packet 按源码注册顺序列出。方向为注册时的实际网络方向；`CSScoreboardSync` 虽然类名没有 `S2C` 后缀，也被显式限制为 Server -> Client。
+
+| # | Packet | 方向 | 主要用途 |
+| --- | --- | --- | --- |
+| 0 | `BombActionC2SPacket` | C2S | 提交拆弹动作。 |
+| 1 | `BombActionS2CPacket` | S2C | 同步 C4 动作反馈。 |
+| 2 | `BombDemolitionProgressS2CPacket` | S2C | 同步拆弹进度。 |
+| 3 | `MvpHUDCloseS2CPacket` | S2C | 关闭 MVP HUD。 |
+| 4 | `MvpMessageS2CPacket` | S2C | 同步 MVP 消息。 |
+| 5 | `CSScoreboardS2CPacket` | S2C | 同步比赛比分板数据。 |
+| 6 | `ShopStatesS2CPacket` | S2C | 同步商店开放状态和时间。 |
+| 7 | `CSGameSettingsS2CPacket` | S2C | 同步比赛主状态。 |
+| 8 | `CSTabRemovalS2CPacket` | S2C | 从客户端 TAB 缓存移除玩家。 |
+| 9 | `DeathMessageS2CPacket` | S2C | 同步击杀消息。 |
+| 10 | `PxDeathCompatS2CPacket` | S2C | Physics Mod 死亡兼容。 |
+| 11 | `PxRagdollRemovalCompatS2CPacket` | S2C | Physics Mod ragdoll 清理。 |
+| 12 | `CSGameWeaponDataS2CPacket` | S2C | 同步武器与护甲数据。 |
+| 13 | `BombFuseS2CPacket` | S2C | 同步 C4 引信。 |
+| 14 | `PlayerMoveC2SPacket` | C2S | 提交死斗移动输入。 |
+| 15 | `KillCamS2CPacket` | S2C | 启动击杀回放。 |
+| 16 | `RequestAttachTeammateC2SPacket` | C2S | 请求附身队友。 |
+| 17 | `RequestKillCamFallbackC2SPacket` | C2S | 请求击杀回放降级路径。 |
+| 18 | `SwitchSpectateC2SPacket` | C2S | 切换观战目标。 |
+| 19 | `SpectatorRosterS2CPacket` | S2C | 同步观战者名单。 |
+| 20 | `VoteSyncS2CPacket` | S2C | 同步投票主题、票数和剩余时间。 |
+| 21 | `VoteCastC2SPacket` | C2S | 玩家提交赞成或反对票。 |
+| 22 | `PingC2SPacket` | C2S | 玩家请求创建队伍 Ping。 |
+| 23 | `PingS2CPacket` | S2C | 向队友同步 Ping 标记。 |
+| 24 | `MvpMusicUploadC2SPacket` | C2S | 上传自定义 MVP 音乐元数据或数据。 |
+| 25 | `MvpMusicChunkS2CPacket` | S2C | 分块下发 MVP 音乐。 |
+| 26 | `ShopDropPickupC2SPacket` | C2S | 请求拾取商店相关掉落物。 |
+| 27 | `ShopNearbyDropsRequestC2SPacket` | C2S | 请求附近可拾取掉落列表。 |
+| 28 | `ShopDropPickupResultS2CPacket` | S2C | 返回拾取结果。 |
+| 29 | `ShopNearbyDropsS2CPacket` | S2C | 返回附近掉落列表。 |
+| 30 | `CSScoreboardSync` | S2C | 同步新版比分板快照。 |
+| 31 | `IntroSequenceS2CPacket` | S2C | 下发入场或换边演出。 |
+| 32 | `IntroClientDoneC2SPacket` | C2S | 客户端回报演出完成。 |
 
 ## C2S 网络包
 
@@ -364,7 +408,7 @@ net/
 4. 实现 `decode`。
 5. 实现 `handle`，并使用 `ctx.enqueueWork` 切回主线程。
 6. 对 C2S 包检查 `ctx.getSender()`、玩家状态、地图状态和权限。
-7. 在 `BlockOffensive.commonSetup` 中注册。
+7. 在 `BOPacketRegistration.register(...)` 的末尾注册；不要插入旧 discriminator 中间。
 8. 编译验证。
 9. 更新本页面。
 

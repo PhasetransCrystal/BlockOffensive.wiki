@@ -12,15 +12,18 @@
 | Forge | 47.4.10 |
 | BlockOffensive | 1.3.0 |
 | FPSMatch | 1.3.0+ |
-| Modern UI | 3.12.0.1 |
+| Modern UI（客户端必需） | 3.12.0.1+ |
+| playerAnimator（客户端可选） | 1.0.2-rc1+ |
+| bendy-lib（客户端可选） | 4.0.0+ |
 | TaCZ | 1.1.7-hotfix |
 
-必须依赖：
+客户端和服务端共同需要：
 
 - Forge
 - Minecraft 1.20.1
-- FPSMatch
-- Modern UI
+- FPSMatch 1.3.0+
+
+客户端还必须安装 Modern UI 3.12.0.1+。`playerAnimator` 和 `bendy-lib` 是客户端可选依赖，用于演出演员动画；缺少时会走降级显示。专用服务端不要求安装这三个客户端依赖。
 
 常用兼容或玩法依赖：
 
@@ -50,7 +53,7 @@ build\libs\
 ## 3. 安装到客户端或服务端
 
 1. 安装 Minecraft 1.20.1 Forge。
-2. 将 BlockOffensive 与必须依赖放入 `mods` 文件夹。
+2. 将 BlockOffensive、FPSMatch 与当前运行端需要的依赖放入 `mods` 文件夹。
 3. 如果使用 TaCZ、KubeJS、Physics Mod 等兼容玩法，请同时放入对应版本。
 4. 启动客户端或服务端。
 5. 进入世界后使用 FPSMatch 地图工具和命令创建比赛地图。
@@ -61,7 +64,7 @@ build\libs\
 
 - 创造模式物品栏是否出现 BlockOffensive 物品组。
 - C4 与拆弹器是否可见。
-- `/fpsm help` 是否显示 FPSMatch 与 BlockOffensive 相关帮助。
+- `/fpsm help` 是否正常显示已注册的 `/fpsm` 子命令帮助；独立的 `/cs2` 和 `/pause` 不列入该帮助树。
 - `/cs2 <action>` 是否可执行地图内动作。
 - 加入 `cs` 或 `csdm` 地图后，TAB/HUD 是否切换为 BlockOffensive 样式。
 

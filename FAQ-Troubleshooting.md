@@ -10,18 +10,17 @@
 
 - Minecraft 1.20.1
 - Forge 47.4.10
-- Java 17
+- Java 17（运行与源码目标）
 
 如果日志中出现 loader、minecraft、forge 版本范围不匹配，请先确认版本。
 
 ### 检查必须依赖
 
-必须依赖：
+共同依赖：
 
 - FPSMatch
-- Modern UI
 
-`mods.toml` 中声明 `forge`、`minecraft`、`modernui`、`fpsmatch` 为 mandatory。
+`mods.toml` 中的 `fpsmatch` 要求版本 `[1.3.0,)` 且作用于两端。Modern UI `[3.12.0.1,)` 只在客户端强制；`playerAnimator [1.0.2-rc1,)` 和 `bendy-lib [4.0.0,)` 是客户端可选依赖。专用服务端无需安装这些客户端依赖。
 
 ### 检查可选兼容模组版本
 
@@ -138,11 +137,13 @@ http://localhost:8080/api/data
 
 ### Java 版本错误
 
-项目要求 Java 17。检查：
+源码目标和模组运行环境为 Java 17，但完整构建的 `createMinecraftArtifacts` 任务还需要 Java 21 toolchain。先检查 Gradle 实际发现的 JDK：
 
 ```powershell
-java -version
+.\gradlew.bat javaToolchains --console=plain
 ```
+
+如果只找到一个版本，请配置本机 JDK 或 Gradle toolchain 路径，让 Java 17 和 Java 21 都可用。
 
 ### Gradle 依赖下载失败
 
@@ -177,7 +178,7 @@ BlockOffensive 使用 `includeBuild("FPSMatch")` 引入本地 FPSMatch。请确�
 
 - 等待依赖下载完成。
 - 删除损坏的 Gradle 缓存后重试。
-- 确认 JDK 21。
+- 确认 Gradle 同时能发现 Java 17 和 Java 21 toolchain。
 - 使用 `--console=plain` 获取更稳定日志。
 
 ```powershell
